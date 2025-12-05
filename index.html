@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Soul Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#0f1522;
+      --card:#111826;
+      --text:#e8f1ff;
+      --muted:#8fa3bf;
+      --cyan:#00ffd1;
+      --mag:#ff3b7f;
+      --chip:#0f1a2e;
+      --ok:#18e6a9;
+      --warn:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0; padding:0; background:
+        radial-gradient(1200px 600px at 20% -10%, #0e1430 0%, #0b0f14 45%, #070a0f 100%);
+      color:var(--text); font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      min-height:100%;
+    }
+    .container{ max-width:980px; margin:0 auto; padding:20px; }
+
+    /* Header */
+    .header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .brand-icon{
+      width:40px; height:40px; border-radius:12px;
+      background:
+        radial-gradient(60% 60% at 40% 30%, var(--cyan) 0%, transparent 60%),
+        radial-gradient(60% 60% at 70% 70%, var(--mag) 0%, transparent 60%),
+        linear-gradient(145deg,#0a0f1a,#162035 60%,#0a1222);
+      box-shadow: 0 0 16px rgba(0,255,209,.45), 0 0 24px rgba(255,59,127,.25);
+    }
+    .title{
+      font-weight:700; font-size:1.6rem; letter-spacing:.4px;
+      text-shadow: 0 0 10px rgba(0,255,209,.25), 0 0 18px rgba(255,59,127,.15);
+    }
+    .actions{ display:flex; gap:10px; }
+    .btn{
+      cursor:pointer; border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, #121a2b 0%, #0e1524 100%);
+      color:var(--text); padding:10px 14px; border-radius:12px; font-weight:600;
+      transition: transform .08s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(0,255,209,.55); }
+    .btn-primary{
+      background: linear-gradient(180deg, rgba(0,255,209,.2) 0%, rgba(0,255,209,.06) 100%);
+      border:1px solid rgba(0,255,209,.65);
+      box-shadow: 0 0 14px rgba(0,255,209,.28), inset 0 0 12px rgba(0,255,209,.22);
+      color:#041114;
+    }
+
+    /* Status bar */
+    .bar{
+      display:grid; grid-template-columns: 1fr auto auto; gap:10px; align-items:center;
+      margin:14px 0;
+    }
+    .tag{
+      font-size:.85rem; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, #121a2b 0%, #0e1524 100%);
+      color:var(--muted);
+    }
+    .tag.cyan{ color:var(--cyan); border-color: rgba(0,255,209,.45); }
+    .tag.mag{ color:var(--mag); border-color: rgba(255,59,127,.45); }
+    .tag.ok{ color:var(--ok); border-color: rgba(24,230,169,.45); }
+    .tag.warn{ color:var(--warn); border-color: rgba(255,209,102,.45); }
+
+    /* Grid */
+    .grid{
+      display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; margin:16px 0 18px;
+    }
+    .card{
+      position:relative; border-radius:16px; padding:16px;
+      background: linear-gradient(180deg, rgba(17,24,38,.88), rgba(11,15,20,.88));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: 0 0 22px rgba(0,255,209,.08), inset 0 0 28px rgba(255,59,127,.06);
+      overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-1px; border-radius:16px;
+      background:
+        radial-gradient(300px 120px at 90% 0%, rgba(0,255,209,.22) 0%, rgba(0,0,0,0) 65%),
+        radial-gradient(300px 120px at 10% 100%, rgba(255,59,127,.18) 0%, rgba(0,0,0,0) 55%);
+      mix-blend-mode:screen; pointer-events:none;
+    }
+    .label{ font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+    .value{
+      font-size:1.9rem; font-weight:700; margin-top:6px; color:var(--cyan);
+      text-shadow: 0 0 12px rgba(0,255,209,.28);
+    }
+    .time{ margin-top:8px; display:flex; align-items:center; gap:8px; color:#cfe3ff; }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+      background: var(--chip); border:1px solid rgba(255,255,255,.12);
+      color:var(--text); font-weight:600; font-size:.95rem;
+      box-shadow: inset 0 0 12px rgba(0,255,209,.08);
+    }
+
+    /* Controls row like Pasindu */
+    .controls{ display:flex; gap:10px; margin-top:8px; }
+    .grow{ flex:1 1 auto; }
+
+    /* Footer */
+    .footer{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.08);
+    }
+    .socials{ display:flex; gap:10px; }
+    .icon{
+      width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12); color:var(--text); text-decoration:none;
+      box-shadow: 0 0 10px rgba(0,255,209,.14);
+      transition: transform .08s ease, box-shadow .2s ease;
+      font-size:.95rem;
+    }
+    .icon:hover{ transform: translateY(-1px); box-shadow: 0 0 18px rgba(255,59,127,.28); }
+
+    /* Responsive */
+    @media (max-width:600px){
+      .grid{ grid-template-columns: 1fr; }
+      .title{ font-size:1.4rem; }
+      .value{ font-size:1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div class="title">Soul Service</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="signOutBtn">↩ Sign Out</button>
+        <button class="btn btn-primary" id="generateBtn">GENERATE</button>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="bar">
+      <div class="tag ok" id="engineTag">Engine: Ready</div>
+      <div class="tag cyan" id="coolTag">Cooldown: Off</div>
+      <div class="tag mag" id="volTag">Volatility: —</div>
+    </div>
+
+    <!-- Signal grid -->
+    <div class="grid" id="signalGrid">
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd1">x9.41</div>
+        <div class="time"><span class="label">Time</span><span class="chip" id="time1">7:03 PM</span></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd2">x16.15</div>
+        <div class="time"><span class="label">Time</span><span class="chip" id="time2">7:08 PM</span></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd3">x19.84</div>
+        <div class="time"><span class="label">Time</span><span class="chip" id="time3">7:12 PM</span></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd4">x20.55</div>
+        <div class="time"><span class="label">Time</span><span class="chip" id="time4">7:19 PM</span></div>
+      </div>
+    </div>
+
+    <!-- Controls row (Generate + Refresh like Pasindu) -->
+    <div class="controls">
+      <button class="btn btn-primary grow" id="generateMain">GENERATE</button>
+      <button class="btn" id="refreshBtn">Refresh</button>
+    </div>
+
+    <!-- Footer with social icons like Pasindu -->
+    <div class="footer">
+      <div class="tag" id="statusTag">Status: Ready</div>
+      <div class="socials">
+        <a class="icon" href="#" title="Facebook">f</a>
+        <a class="icon" href="#" title="WhatsApp">wa</a>
+        <a class="icon" href="#" title="YouTube">yt</a>
+        <a class="icon" href="#" title="Telegram">tg</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Helper
+    const $ = id => document.getElementById(id);
+    const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+    const fmtTime = (date)=>date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const timePlus = (minutes)=>fmtTime(new Date(Date.now()+minutes*60000));
+    const rand = (min,max)=>Math.random()*(max-min)+min;
+
+    // Round simulator: keeps a small buffer of "cashout multipliers"
+    const rounds = [];
+    const BUF = 80;
+    const pushRound = (mult)=>{
+      rounds.push(mult);
+      if(rounds.length>BUF) rounds.shift();
+    };
+
+    // Initialize with a mixed distribution
+    (function seed(){
+      for(let i=0;i<40;i++){
+        const base = Math.random()<0.7 ? rand(1.05,2.5) : rand(2.5,20);
+        // occasional spikes
+        const spike = Math.random()<0.08 ? rand(20,60) : 0;
+        pushRound(spike || base);
+      }
+    })();
+
+    // Analytics: streaks, volatility, regime
+    function analytics(){
+      // classify
+      const cls = rounds.map(m=>{
+        if(m>=20) return 'high';
+        if(m>=10) return 'mid';
+        return 'low';
+      });
+      // low streak length
+      let lowStreak=0, maxLow=0;
+      for(let i=0;i<cls.length;i++){
+        if(cls[i]==='low'){ lowStreak++; maxLow=Math.max(maxLow,lowStreak); }
+        else { lowStreak=0; }
+      }
+      // volatility: std of last N
+      const N = clamp(rounds.length, 20, 60);
+      const slice = rounds.slice(-N);
+      const mean = slice.reduce((a,b)=>a+b,0)/slice.length;
+      const std = Math.sqrt(slice.reduce((s,v)=>s+(v-mean)*(v-mean),0)/slice.length);
+
+      // regime based on recent mix
+      const recent = cls.slice(-20);
+      const counts = {low:0,mid:0,high:0};
+      recent.forEach(c=>counts[c]++);
+      let regime = 'cooldown';
+      if(counts.high>=2) regime='burst';
+      else if(counts.mid>=5) regime='active';
+      else if(counts.low>=14) regime='deep-low';
+
+      return {lowStreak:maxLow, std, regime};
+    }
+
+    // Signal generator (time windows + target odd ranges by regime)
+    function generateSignals(){
+      const {lowStreak, std, regime} = analytics();
+
+      // status tags
+      $("engineTag").textContent = "Engine: Generating…";
+      $("statusTag").textContent = "Status: Generating…";
+      $("coolTag").textContent = regime==='cooldown' || regime==='deep-low' ? "Cooldown: On" : "Cooldown: Off";
+      $("volTag").textContent = "Volatility: " + (std<3 ? "Low" : std<7 ? "Mid" : "High");
+
+      // choose window steps (minutes ahead)
+      let steps = [4,9,13,20];
+      if(regime==='burst') steps = [3,7,11,18];
+      if(regime==='deep-low') steps = [5,10,15,22];
+
+      // odds target ranges by regime + lowStreak influence
+      let ranges = [[9,12],[12,18],[16,22],[17,24]];
+      if(regime==='burst') ranges = [[10,14],[15,22],[18,26],[20,30]];
+      if(regime==='cooldown') ranges = [[8.8,11.5],[11.5,16.5],[15,20],[16,22]];
+      if(regime==='deep-low'){
+        // bump mid odds if long low streak and std rising
+        const bump = lowStreak>=6 ? 1.2 : 0.0;
+        ranges = [[9,12],[12+bump,18+bump],[16+bump,22+bump],[17,23]];
+      }
+
+      // apply signals to UI
+      for(let i=0;i<4;i++){
+        const [lo,hi] = ranges[i];
+        $("odd"+(i+1)).textContent = "x"+rand(lo,hi).toFixed(2);
+        $("time"+(i+1)).textContent = timePlus(steps[i]);
+      }
+
+      // reset status after a moment
+      setTimeout(()=>{
+        $("engineTag").textContent = "Engine: Ready";
+        $("statusTag").textContent = "Status: Ready";
+        $("volTag").textContent = "Volatility: —";
+      }, 700);
+    }
+
+    // Background round updates (simulates incoming outcomes)
+    setInterval(()=>{
+      // base majority low outcomes, with occasional mid/high/spike to create rhythm
+      let mult = rand(1.05,2.3);
+      if(Math.random()<0.22) mult = rand(2.3,9.5);
+      if(Math.random()<0.10) mult = rand(10,22);
+      if(Math.random()<0.04) mult = rand(22,60);
+      pushRound(mult);
+    }, 1300);
+
+    // UI controls
+    $("generateBtn").addEventListener("click", generateSignals);
+    $("generateMain").addEventListener("click", generateSignals);
+    $("refreshBtn").addEventListener("click", ()=>{
+      const baseOdds = ["x9.41","x16.15","x19.84","x20.55"];
+      const baseTimes = ["7:03 PM","7:08 PM","7:12 PM","7:19 PM"];
+      for(let i=0;i<4;i++){
+        $("odd"+(i+1)).textContent = baseOdds[i];
+        $("time"+(i+1)).textContent = baseTimes[i];
+      }
+      $("engineTag").textContent = "Engine: Ready";
+      $("statusTag").textContent = "Status: Ready";
+      $("coolTag").textContent = "Cooldown: Off";
+      $("volTag").textContent = "Volatility: —";
+    });
+    $("signOutBtn").addEventListener("click", ()=> alert("Sign out clicked (wire to auth later)."));
+  </script>
+</body>
+</html>
